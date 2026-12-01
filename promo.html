@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELTREX Promo Film</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #111111;
+    --gun: #50565B;
+    --olive: #5A5E3C;
+    --stone: #B8B1A2;
+    --white: #F5F5F3;
+    --display: "Archivo", "Arial Black", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --kr: "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+  body { color: var(--white); font-family: var(--display); -webkit-font-smoothing: antialiased; }
+  body.idle { cursor: none; }
+
+  /* ---------- 1920x1080 stage, scaled to fit (letterboxed) ---------- */
+  #stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1920px; height: 1080px;
+    transform: translate(-50%, -50%) scale(var(--s, 1));
+    transform-origin: 50% 50%;
+    overflow: hidden; background: #070707;
+  }
+  .scene { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+  .fill { position: absolute; inset: 0; }
+  .img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; will-change: transform, filter;
+  }
+  .mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0.02em; margin: -0.06em -0.02em; }
+  .ch { display: inline-block; will-change: transform; }
+  .mono { font-family: var(--mono); font-weight: 400; letter-spacing: .22em; text-transform: uppercase; }
+  .wide { font-variation-settings: "wdth" 125; font-stretch: 125%; }
+
+  /* ---------- Overlays: grain + vignette ---------- */
+  #grain {
+    position: absolute; inset: -200px; pointer-events: none; z-index: 50;
+    opacity: .09; mix-blend-mode: overlay;
+    animation: grain .5s steps(1) infinite;
+  }
+  @keyframes grain {
+    0% { transform: translate(0, 0); } 20% { transform: translate(-60px, 40px); }
+    40% { transform: translate(50px, -70px); } 60% { transform: translate(-90px, -20px); }
+    80% { transform: translate(70px, 90px); } 100% { transform: translate(0, 0); }
+  }
+  #vignette {
+    position: absolute; inset: 0; pointer-events: none; z-index: 49;
+    background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%);
+  }
+
+  /* ---------- SCENE 01 ---------- */
+  #s1 { z-index: 10; background: transparent; }
+  #s1 .center { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
+  #mark1 { width: 92px; height: 92px; display: block; margin: 0 auto 34px; }
+  #logo1 { font-size: 172px; font-weight: 800; line-height: 1; letter-spacing: .16em; padding-left: .16em; }
+  #s1 .rule { width: 760px; height: 1px; background: rgba(245,245,243,.55); margin: 40px auto 30px; transform: scaleX(0); }
+  #s1 .sub { font-size: 24px; color: var(--stone); clip-path: inset(0 100% 0 0); }
+  #s1 .meta { position: absolute; font-size: 15px; color: rgba(245,245,243,.45); opacity: 0; }
+  #s1 .meta.tl { left: 80px; top: 70px; } #s1 .meta.tr { right: 80px; top: 70px; }
+  #s1 .meta.bl { left: 80px; bottom: 70px; } #s1 .meta.br { right: 80px; bottom: 70px; }
+
+  /* ---------- SCENE 02 ---------- */
+  #s2 { z-index: 8; background: #050505; }
+  #s2 .shot { position: absolute; inset: 0; visibility: hidden; }
+  #s2 .grade { position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(5,5,5,.88) 0%, rgba(5,5,5,.55) 34%, rgba(5,5,5,0) 62%),
+                linear-gradient(0deg, rgba(5,5,5,.7) 0%, rgba(5,5,5,0) 40%); }
+  #s2 .title { position: absolute; left: 120px; bottom: 210px; }
+  #s2 .title .line { display: block; font-size: 128px; font-weight: 800; line-height: .98; letter-spacing: -.01em; }
+  #s2 .title .tag { margin-top: 30px; font-size: 22px; color: var(--stone); clip-path: inset(0 100% 0 0); }
+  #s2 .title .tag b { display: inline-block; width: 64px; height: 1px; background: var(--stone); vertical-align: middle; margin-right: 20px; font-weight: 400; }
+  #s2 .idx { position: absolute; right: 120px; bottom: 96px; font-size: 16px; color: rgba(245,245,243,.7); text-align: right; }
+  #s2 .idx span { display: block; visibility: hidden; position: absolute; right: 0; bottom: 0; white-space: nowrap; }
+  #s2 .frame { position: absolute; inset: 60px; border: 1px solid rgba(245,245,243,.12); opacity: 0; }
+
+  /* ---------- SCENE 03 ---------- */
+  #s3 { z-index: 9; background: #0b0b0b; }
+  #s3 .bg { position: absolute; inset: 0; visibility: hidden; }
+  #s3 .grid { position: absolute; inset: 0; opacity: .35;
+    background-image: linear-gradient(rgba(245,245,243,.06) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(245,245,243,.06) 1px, transparent 1px);
+    background-size: 120px 120px; background-position: -1px -1px; }
+  #s3 .counter { position: absolute; left: 120px; top: 100px; font-size: 18px; color: var(--stone); }
+  #s3 .counter .n { display: inline-block; overflow: hidden; height: 1.3em; vertical-align: top; }
+  #s3 .counter .n i { display: block; font-style: normal; line-height: 1.3em; }
+  #s3 .label-r { position: absolute; right: 120px; top: 100px; font-size: 16px; color: rgba(245,245,243,.5); }
+  .feat { position: absolute; inset: 0; visibility: hidden; }
+  .feat .big { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center;
+    font-size: 190px; font-weight: 900; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+  .feat .cap { position: absolute; left: 0; right: 0; top: calc(50% + 150px); text-align: center; font-size: 22px; color: var(--stone); }
+  .feat .cap span { display: inline-block; clip-path: inset(0 100% 0 0); }
+  #f2 .big { font-size: 150px; font-variation-settings: "wdth" 100; font-stretch: 100%; }
+  .streak { position: absolute; left: 0; height: 2px; width: 620px;
+    background: linear-gradient(90deg, rgba(245,245,243,0), rgba(245,245,243,.9) 70%, rgba(245,245,243,0)); }
+  .drop { position: absolute; width: 14px; height: 18px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(184,177,162,.35) 45%, rgba(255,255,255,.05) 70%);
+    box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+  #f3 .big { left: 120px; right: auto; text-align: left; top: 44%; font-size: 168px; }
+  #f3 .cap { left: 126px; right: auto; text-align: left; top: calc(44% + 140px); }
+  #f3 .pouch { position: absolute; right: -20px; top: 50%; width: 900px; height: 600px; transform: translateY(-50%); overflow: hidden; }
+  #f3 .pouch img { width: 100%; height: 100%; object-fit: cover; }
+  #f3 .pouch::after { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, transparent 45%, #0b0b0b 78%); }
+  #f3 .brk { position: absolute; width: 36px; height: 36px; border-color: rgba(245,245,243,.7); border-style: solid; border-width: 0; }
+  #f3 .brk.a { left: 0; top: 0; border-left-width: 1px; border-top-width: 1px; }
+  #f3 .brk.b { right: 0; top: 0; border-right-width: 1px; border-top-width: 1px; }
+  #f3 .brk.c { left: 0; bottom: 0; border-left-width: 1px; border-bottom-width: 1px; }
+  #f3 .brk.d { right: 0; bottom: 0; border-right-width: 1px; border-bottom-width: 1px; }
+  #f3 .box { position: absolute; left: 1490px; top: 50%; width: 760px; height: 520px; transform: translate(-50%, -50%); z-index: 2; }
+
+  /* ---------- SCENE 04 ---------- */
+  #s4 { z-index: 11; background: #050505; }
+  .cpanel { position: absolute; inset: 0; visibility: hidden; }
+  .cpanel .grade { position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(5,5,5,.86) 0%, rgba(5,5,5,.35) 40%, rgba(5,5,5,0) 70%),
+                linear-gradient(0deg, rgba(5,5,5,.75) 0%, rgba(5,5,5,0) 45%); }
+  .cpanel .cname { position: absolute; left: 120px; bottom: 150px; font-size: 176px; font-weight: 900; line-height: 1; }
+  .cpanel .cmeta { position: absolute; left: 124px; bottom: 112px; font-size: 18px; color: rgba(245,245,243,.75); }
+  .cpanel .cmeta i { display: inline-block; width: 14px; height: 14px; margin-right: 14px; vertical-align: -1px; border: 1px solid rgba(245,245,243,.5); }
+  .cpanel .ccount { position: absolute; right: 120px; top: 100px; font-size: 18px; color: rgba(245,245,243,.7); }
+  #cgrid { position: absolute; inset: 0; visibility: hidden; display: flex; }
+  #cgrid .col { position: relative; flex: 1; overflow: hidden; border-right: 1px solid rgba(0,0,0,.6); clip-path: inset(100% 0 0 0); }
+  #cgrid .col:last-child { border-right: 0; }
+  #cgrid .col img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #cgrid .col::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(5,5,5,.85) 0%, rgba(5,5,5,0) 35%, rgba(5,5,5,0) 60%, rgba(5,5,5,.75) 100%); }
+  #cgrid .col .lab { position: absolute; left: 40px; bottom: 60px; z-index: 2; font-size: 17px; }
+  #cgrid .col .lab i { display: inline-block; width: 12px; height: 12px; margin-right: 12px; vertical-align: 0; border: 1px solid rgba(245,245,243,.5); }
+  #cgrid .head { position: absolute; left: 0; right: 0; top: 96px; z-index: 3; text-align: center; pointer-events: none; }
+  #cgrid .head .line { display: block; font-size: 112px; font-weight: 900; line-height: 1.02; }
+
+  /* ---------- SCENE 05 ---------- */
+  #s5 { z-index: 12; background: #060606; }
+  #s5 .bgimg { opacity: 0; filter: grayscale(1) brightness(.55); }
+  #s5 .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(6,6,6,.55) 0%, rgba(6,6,6,.92) 70%); }
+  #s5 .inner { position: absolute; inset: 0; text-align: center; }
+  #s5 .lockup { position: absolute; left: 0; right: 0; top: 200px; }
+  #mark5 { width: 76px; height: 76px; display: block; margin: 0 auto 30px; }
+  #logo5 { font-size: 164px; font-weight: 800; line-height: 1; letter-spacing: .16em; padding-left: .16em; }
+  #s5 .pname { margin-top: 30px; font-size: 26px; color: var(--stone); clip-path: inset(0 50% 0 50%); }
+  #s5 .rule { width: 120px; height: 1px; background: rgba(245,245,243,.5); margin: 52px auto 44px; transform: scaleX(0); }
+  #s5 .price { font-size: 92px; font-weight: 700; line-height: 1; letter-spacing: .02em; }
+  #s5 .cta { display: inline-flex; align-items: center; gap: 22px; margin-top: 56px; padding: 22px 40px;
+    border: 1px solid rgba(245,245,243,.55); font-size: 20px; clip-path: inset(0 100% 0 0);
+    position: relative; color: var(--white); text-decoration: none; cursor: pointer;
+    transition: background .25s, color .25s, border-color .25s, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, gap .3s cubic-bezier(.2,.8,.2,1); }
+  /* 마우스 올림: 떠오르며 라임색 + 화살표가 앞으로 / 누름: 살짝 눌림 */
+  #s5 .cta:hover, #s5 .cta:focus-visible { background: #C7FF32; border-color: #C7FF32; color: #0D0F10; outline: none;
+    transform: translateY(-6px); box-shadow: 0 18px 50px rgba(199,255,50,.35); gap: 36px; }
+  #s5 .cta:active { transform: translateY(-1px) scale(.96); box-shadow: 0 6px 18px rgba(199,255,50,.3); transition-duration: .08s; }
+  /* 영상 종료 후 3초 동안 테두리를 한 바퀴 그리는 링 */
+  #s5 .cta .ring { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; pointer-events: none; }
+  #s5 .cta .ring rect { fill: none; stroke: #C7FF32; stroke-width: 3; stroke-dasharray: 100; stroke-dashoffset: 100; }
+  #s5 .cta:hover .ring rect { stroke: #0D0F10; }
+  #s5 .cta:hover .arr, #s5 .cta:focus-visible .arr { background: #0D0F10; }
+  #s5 .cta:hover .arr::after, #s5 .cta:focus-visible .arr::after { border-color: #0D0F10; }
+  #s5 .cta .arr { display: inline-block; width: 46px; height: 1px; background: var(--white); position: relative; transform-origin: left; }
+  #s5 .cta .arr::after { content: ""; position: absolute; right: 0; top: -5px; width: 10px; height: 10px;
+    border-top: 1px solid var(--white); border-right: 1px solid var(--white); transform: rotate(45deg); transform-origin: 100% 0; top: 0; }
+  #s5 .note { position: absolute; left: 0; right: 0; bottom: 64px; font-family: var(--kr); font-size: 17px; color: rgba(245,245,243,.5); letter-spacing: .02em; opacity: 0; }
+  #s5 .tagline { position: absolute; left: 80px; bottom: 64px; font-size: 14px; color: rgba(245,245,243,.4); opacity: 0; }
+  #s5 .year { position: absolute; right: 80px; bottom: 64px; font-size: 14px; color: rgba(245,245,243,.4); opacity: 0; }
+
+  /* ---------- UI (outside the film; hidden while playing) ---------- */
+  #ui { position: fixed; right: 24px; bottom: 24px; z-index: 100; display: flex; gap: 10px; align-items: center;
+    opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+  #ui.show { opacity: 1; pointer-events: auto; }
+  #ui button { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--white); background: rgba(17,17,17,.75); border: 1px solid rgba(245,245,243,.3);
+    padding: 11px 16px; cursor: pointer; backdrop-filter: blur(6px); }
+  #ui button:hover { background: rgba(80,86,91,.85); }
+  #ui .tc { font-family: var(--mono); font-size: 12px; color: rgba(245,245,243,.6); padding: 0 8px; min-width: 64px; text-align: right; }
+  #err { position: fixed; inset: 0; display: none; place-items: center; font-family: var(--kr); color: #ddd; background: #000; z-index: 200; text-align: center; padding: 16px; }
+  body.clean #ui { display: none !important; }
+  #gate { position: fixed; inset: 0; z-index: 150; display: none; place-items: center; background: #000; cursor: pointer; }
+  #gate.on { display: grid; }
+  #gate .in { text-align: center; color: var(--white); }
+  #gate svg { width: 56px; height: 56px; display: block; margin: 0 auto 26px; }
+  #gate .t { font-family: var(--mono); font-size: 13px; letter-spacing: .28em; text-transform: uppercase; }
+  #gate .k { margin-top: 12px; font-family: var(--kr); font-size: 13px; color: rgba(245,245,243,.5); }
+
+  /* ---------- 메인 페이지 삽입용 (?embed) ---------- */
+  #sound { display: none; }
+  body.embed.idle { cursor: auto; }
+  body.embed #sound {
+    display: flex; align-items: center; gap: 10px;
+    position: fixed; left: 20px; bottom: 20px; z-index: 120;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--white); background: rgba(13,15,16,.6); border: 1px solid rgba(245,245,243,.3);
+    padding: 10px 14px; cursor: pointer; backdrop-filter: blur(6px); transition: .2s;
+  }
+  body.embed #sound:hover { border-color: #C7FF32; color: #C7FF32; }
+  #sound .dot { width: 8px; height: 8px; background: rgba(245,245,243,.4); }
+  #sound.on .dot { background: #C7FF32; }
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+  <!-- SCENE 01 — BRAND INTRO -->
+  <section class="scene" id="s1">
+    <span class="meta mono tl">VELTREX / SS 2026</span>
+    <span class="meta mono tr">N 37°33′ — E 126°58′</span>
+    <span class="meta mono bl">URBAN → TERRAIN</span>
+    <span class="meta mono br">FILM 001</span>
+    <div class="center">
+      <svg id="mark1" viewBox="0 0 100 100" fill="none" stroke="#F5F5F3" stroke-width="6" stroke-linejoin="miter">
+        <path class="draw" d="M8 16 L92 16 L50 88 Z" />
+        <path class="draw" d="M30 16 L50 52 L64 28" />
+      </svg>
+      <div id="logo1" class="wide" data-split>VELTREX</div>
+      <div class="rule"></div>
+      <div class="sub mono">Urban Technical Outdoor</div>
+    </div>
+  </section>
+
+  <!-- SCENE 02 — PRODUCT REVEAL -->
+  <section class="scene" id="s2">
+    <div class="shot" id="shotA"><img class="img" src="images/products-027.webp" alt=""></div>
+    <div class="shot" id="shotB"><img class="img" src="images/products-019.webp" alt=""></div>
+    <div class="shot" id="shotC"><img class="img" src="images/hero-004.webp" alt=""></div>
+    <div class="shot" id="shotD"><img class="img" src="images/campaign-048.webp" alt="" style="object-position: 50% 40%"></div>
+    <div class="grade"></div>
+    <div class="frame"></div>
+    <div class="title">
+      <span class="mask"><span class="line wide">PACKABLE</span></span><br>
+      <span class="mask"><span class="line wide">WIND JACKET</span></span>
+      <div class="tag mono"><b></b>Built for Movement</div>
+    </div>
+    <div class="idx mono">
+      <span>01 — Silhouette</span><span>02 — Detail</span><span>03 — Hood</span><span>04 — Summit</span>
+    </div>
+  </section>
+
+  <!-- SCENE 03 — TECHNICAL FEATURES -->
+  <section class="scene" id="s3">
+    <div class="bg" id="bg1"><img class="img" src="images/hero-004.webp" alt="" style="filter: grayscale(1) brightness(.32) contrast(1.15)"></div>
+    <div class="bg" id="bg2"><img class="img" src="images/products-019.webp" alt="" style="filter: brightness(.38) contrast(1.1) saturate(.6)"></div>
+    <div class="grid"></div>
+    <div class="counter mono">Tech <span class="n"><i>01</i><i>02</i><i>03</i></span> / 03</div>
+    <div class="label-r mono">Engineered for every terrain</div>
+
+    <div class="feat" id="f1">
+      <div class="streaks"></div>
+      <div class="big wide" data-split>WINDPROOF</div>
+      <div class="cap mono"><span>30D Matte Ripstop Nylon</span></div>
+    </div>
+    <div class="feat" id="f2">
+      <div class="drops"></div>
+      <div class="big wide">WATER REPELLENT</div>
+      <div class="cap mono"><span>Beads off light rain</span></div>
+    </div>
+    <div class="feat" id="f3">
+      <div class="pouch"><img src="images/products-044.webp" alt=""></div>
+      <div class="box"><i class="brk a"></i><i class="brk b"></i><i class="brk c"></i><i class="brk d"></i></div>
+      <div class="big wide">PACKABLE</div>
+      <div class="cap mono"><span>Packs into its own pouch</span></div>
+    </div>
+  </section>
+
+  <!-- SCENE 04 — COLOR COLLECTION -->
+  <section class="scene" id="s4">
+    <div class="cpanel" id="c1"><img class="img" src="images/products-027.webp" alt="">
+      <div class="grade"></div><div class="ccount mono">01 / 04</div>
+      <div class="cname wide"><span class="mask"><span class="ch">BLACK</span></span></div>
+      <div class="cmeta mono"><i style="background:#111111"></i>Matte Black — #111111</div></div>
+    <div class="cpanel" id="c2"><img class="img" src="images/products-047.webp" alt="" style="object-position: 50% 45%">
+      <div class="grade"></div><div class="ccount mono">02 / 04</div>
+      <div class="cname wide"><span class="mask"><span class="ch">GUNMETAL</span></span></div>
+      <div class="cmeta mono"><i style="background:#50565B"></i>Gunmetal — #50565B</div></div>
+    <div class="cpanel" id="c3"><img class="img" src="images/products-025.webp" alt="">
+      <div class="grade"></div><div class="ccount mono">03 / 04</div>
+      <div class="cname wide"><span class="mask"><span class="ch">OLIVE</span></span></div>
+      <div class="cmeta mono"><i style="background:#5A5E3C"></i>Olive — #5A5E3C</div></div>
+    <div class="cpanel" id="c4"><img class="img" src="images/products-026.webp" alt="">
+      <div class="grade"></div><div class="ccount mono">04 / 04</div>
+      <div class="cname wide"><span class="mask"><span class="ch">STONE</span></span></div>
+      <div class="cmeta mono"><i style="background:#B8B1A2"></i>Stone — #B8B1A2</div></div>
+
+    <div id="cgrid">
+      <div class="col"><img src="images/products-027.webp" alt="" style="object-position: 66% 50%"><span class="lab mono"><i style="background:#111111"></i>Black</span></div>
+      <div class="col"><img src="images/products-047.webp" alt="" style="object-position: 50% 50%"><span class="lab mono"><i style="background:#50565B"></i>Gunmetal</span></div>
+      <div class="col"><img src="images/products-025.webp" alt="" style="object-position: 66% 50%"><span class="lab mono"><i style="background:#5A5E3C"></i>Olive</span></div>
+      <div class="col"><img src="images/products-026.webp" alt="" style="object-position: 66% 50%"><span class="lab mono"><i style="background:#B8B1A2"></i>Stone</span></div>
+      <div class="head">
+        <span class="mask"><span class="line wide">FOUR COLORS.</span></span><br>
+        <span class="mask"><span class="line wide">ONE DIRECTION.</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 05 — FINAL BRAND MESSAGE -->
+  <section class="scene" id="s5">
+    <img class="img bgimg" src="images/campaign-048.webp" alt="" style="object-position: 50% 35%">
+    <div class="shade"></div>
+    <div class="inner">
+      <div class="lockup">
+        <svg id="mark5" viewBox="0 0 100 100" fill="none" stroke="#F5F5F3" stroke-width="6" stroke-linejoin="miter">
+          <path class="draw" d="M8 16 L92 16 L50 88 Z" />
+          <path class="draw" d="M30 16 L50 52 L64 28" />
+        </svg>
+        <div id="logo5" class="wide" data-split>VELTREX</div>
+        <div class="pname mono">Packable Wind Jacket</div>
+        <div class="rule"></div>
+        <div class="price wide"><span class="mask"><span class="ch">₩89,000</span></span></div>
+        <a class="cta mono" href="shop.html" target="_top" aria-label="Explore More — 구매 페이지로 이동">Explore More <span class="arr"></span><svg class="ring" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" pathLength="100"></rect></svg></a>
+      </div>
+      <div class="tagline mono">Engineered for every terrain</div>
+      <div class="note">* 표시 가격은 과제용 기획 가격입니다.</div>
+      <div class="year mono">VELTREX © 2026</div>
+    </div>
+  </section>
+
+  <div id="vignette"></div>
+  <div id="grain"></div>
+</div>
+
+<div id="ui">
+  <span class="tc" id="tc">0.0s</span>
+  <button id="btnPlay" type="button">Pause</button>
+  <button id="btnReplay" type="button">Replay</button>
+  <button id="btnFs" type="button">Fullscreen</button>
+</div>
+<button id="sound" type="button" aria-label="소리 켜기"><span class="dot"></span><span class="txt">Sound Off</span></button>
+<audio id="bgm" src="music.mp3" preload="auto"></audio>
+<div id="gate"><div class="in">
+  <svg viewBox="0 0 100 100" fill="none" stroke="#F5F5F3" stroke-width="6"><path d="M8 16 L92 16 L50 88 Z"/><path d="M30 16 L50 52 L64 28"/></svg>
+  <div class="t">Click to play with sound</div>
+  <div class="k">클릭하거나 아무 키나 누르면 처음부터 재생됩니다</div>
+</div></div>
+<div id="err">GSAP을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요.</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const params = new URLSearchParams(location.search);
+  if (params.has('clean')) document.body.classList.add('clean');
+  // ?embed : 메인 페이지 상단에 넣을 때 — 음소거 자동재생 + 반복 + 소리 버튼
+  const embed = params.has('embed');
+  if (embed) document.body.classList.add('embed', 'clean');
+
+  /* ---- stage scaling: always fit 16:9 inside the viewport, nothing clipped ---- */
+  const stage = $('#stage');
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.setProperty('--s', s);
+  }
+  addEventListener('resize', fit); fit();
+
+  if (!window.gsap) { $('#err').style.display = 'grid'; return; }
+  gsap.ticker.lagSmoothing(0);   // follow the wall clock exactly (no catch-up smoothing)
+
+  /* ---- split letters ---- */
+  $$('[data-split]').forEach(el => {
+    const txt = el.textContent;
+    el.textContent = '';
+    for (const c of txt) {
+      const m = document.createElement('span'); m.className = 'mask';
+      const ch = document.createElement('span'); ch.className = 'ch';
+      ch.textContent = c === ' ' ? ' ' : c;
+      m.appendChild(ch); el.appendChild(m);
+    }
+  });
+
+  /* ---- generated FX elements ---- */
+  const streakWrap = $('#f1 .streaks');
+  for (let i = 0; i < 16; i++) {
+    const d = document.createElement('div'); d.className = 'streak';
+    d.style.top = (120 + ((i * 397) % 840)) + 'px';
+    d.style.opacity = (0.15 + ((i * 37) % 50) / 100).toFixed(2);
+    d.style.width = (380 + ((i * 131) % 520)) + 'px';
+    streakWrap.appendChild(d);
+  }
+  const dropWrap = $('#f2 .drops');
+  for (let i = 0; i < 26; i++) {
+    const d = document.createElement('div'); d.className = 'drop';
+    d.style.left = (140 + ((i * 271) % 1640)) + 'px';
+    d.style.top = (150 + ((i * 433) % 780)) + 'px';
+    const sc = 0.6 + ((i * 53) % 80) / 100;
+    d.dataset.sc = sc.toFixed(2);
+    dropWrap.appendChild(d);
+  }
+
+  /* ---- film grain tile ---- */
+  (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 220;
+    const x = c.getContext('2d'); const im = x.createImageData(220, 220);
+    for (let i = 0; i < im.data.length; i += 4) {
+      const v = Math.random() * 255; im.data[i] = im.data[i+1] = im.data[i+2] = v; im.data[i+3] = 255;
+    }
+    x.putImageData(im, 0, 0);
+    $('#grain').style.backgroundImage = `url(${c.toDataURL()})`;
+  })();
+
+  /* ---- dash lengths for logo marks ---- */
+  $$('svg .draw').forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.dataset.len = L; });
+
+  const DURATION = 19.8;
+  /* Music grid — "Cinematic Impact" (music.mp3): ~100.5 BPM, first hit at 0.28s.
+     b(n) = time of beat n. Bar downbeats: b(0) b(4) b(8) b(12) b(16) b(20) b(24) b(28). */
+  const BEAT = 60 / 100.5;
+  const b = n => +(0.28 + n * BEAT).toFixed(3);
+  let tl;
+
+  function build() {
+    const T = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' }, onComplete: onEnd });
+
+    /* =========== SCENE 01 — BRAND INTRO (0 – 2.7s) =========== */
+    T.set('#s1', { autoAlpha: 1 }, 0);
+    T.fromTo('#mark1 .draw', { strokeDashoffset: i => $$('#mark1 .draw')[i].dataset.len },
+      { strokeDashoffset: 0, duration: .9, stagger: .15, ease: 'expo.inOut' }, 0);
+    T.fromTo('#mark1', { scale: .7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .9, ease: 'expo.out' }, 0);
+    T.fromTo('#logo1 .ch', { yPercent: 118 }, { yPercent: 0, duration: .85, stagger: .045, ease: 'expo.out' }, b(0));      // first hit
+    T.fromTo('#logo1', { scale: 1.1, letterSpacing: '0.3em', paddingLeft: '0.3em' },
+      { scale: 1, letterSpacing: '0.16em', paddingLeft: '0.16em', duration: 1.9, ease: 'power3.out' }, b(0));
+    T.fromTo('#s1 .rule', { scaleX: 0 }, { scaleX: 1, duration: .7, ease: 'expo.inOut' }, b(1) - .1);
+    T.fromTo('#s1 .sub', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .6, ease: 'expo.inOut' }, b(2) - .2);
+    T.fromTo('#s1 .meta', { autoAlpha: 0 }, { autoAlpha: 1, duration: .4, stagger: .06, ease: 'power1.out' }, b(2));
+    T.fromTo('#s1 .center', { scale: 1 }, { scale: 1.05, duration: 2.3, ease: 'none' }, 0);
+    // exit: logo punches through the lens, landing on the bar-2 downbeat
+    T.to('#s1 .rule', { scaleX: 0, transformOrigin: '100% 50%', duration: .3, ease: 'expo.in' }, b(4) - .55);
+    T.to('#s1 .sub, #s1 .meta, #mark1', { autoAlpha: 0, duration: .22, ease: 'power2.in' }, b(4) - .42);
+    T.to('#logo1', { scale: 7, filter: 'blur(16px)', autoAlpha: 0, duration: .45, ease: 'power4.in' }, b(4) - .45);
+    T.set('#s1', { autoAlpha: 0 }, b(4) + .05);
+
+    /* =========== SCENE 02 — PRODUCT REVEAL (2.7 – 6.85s) =========== */
+    T.set('#s2', { autoAlpha: 1, x: 0, filter: 'blur(0px)' }, b(4) - .06);
+    T.set('#shotA', { autoAlpha: 1 }, b(4) - .06);
+    T.fromTo('#shotA img', { filter: 'brightness(0) contrast(1.4)' }, { filter: 'brightness(.95) contrast(1.08)', duration: 1.5, ease: 'power2.inOut' }, b(4));
+    T.fromTo('#shotA img', { scale: 1.02, xPercent: 0 }, { scale: 1.16, xPercent: -2, duration: 2.5, ease: 'none' }, b(4) - .06);
+    T.fromTo('#s2 .frame', { autoAlpha: 0, scale: 1.03 }, { autoAlpha: 1, scale: 1, duration: 1, ease: 'power2.out' }, b(5) - .1);
+    T.fromTo('#s2 .title .line', { yPercent: 105 }, { yPercent: 0, duration: .8, stagger: .1, ease: 'expo.out' }, b(5));
+    T.fromTo('#s2 .title .tag', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .55, ease: 'expo.inOut' }, b(6) - .1);
+    const idx = $$('#s2 .idx span');
+    const cut = (shot, at, from, to, dur, i) => {
+      T.set('#s2 .shot', { autoAlpha: 0 }, at);
+      T.set(shot, { autoAlpha: 1 }, at);
+      T.fromTo(shot + ' img', from, { ...to, duration: dur, ease: 'none' }, at);
+      T.set(idx, { autoAlpha: 0 }, at); T.set(idx[i], { autoAlpha: 1 }, at);
+    };
+    T.set(idx[0], { autoAlpha: 1 }, b(5));
+    cut('#shotB', b(8),  { scale: 1.32, xPercent: 3 }, { scale: 1.18, xPercent: -1 }, BEAT, 1);    // zipper / logo detail
+    cut('#shotC', b(9),  { scale: 1.08, xPercent: -2 }, { scale: 1.17, xPercent: 0 }, BEAT, 2);   // hood in the mist
+    cut('#shotD', b(10), { scale: 1.06 }, { scale: 1.16 }, BEAT, 3);                              // summit
+    // exit: whip pan with motion blur
+    T.to('#s2', { x: -320, filter: 'blur(10px)', autoAlpha: 0, duration: .3, ease: 'power3.in' }, b(11) - .3);
+
+    /* =========== SCENE 03 — TECHNICAL FEATURES (6.85 – 12.2s), 3 beats each =========== */
+    T.set('#s3', { autoAlpha: 1 }, b(11) - .04);
+    T.fromTo('#s3', { x: 260, filter: 'blur(10px)' }, { x: 0, filter: 'blur(0px)', duration: .45, ease: 'expo.out' }, b(11) - .04);
+    T.set('#s2', { autoAlpha: 0 }, b(11) + .2);
+    T.fromTo('#s3 .counter, #s3 .label-r', { autoAlpha: 0 }, { autoAlpha: 1, duration: .4 }, b(11) + .1);
+    const ctr = $$('#s3 .counter .n i');
+
+    // 01 WINDPROOF — fast lateral slide + wind streaks
+    T.set('#bg1', { autoAlpha: 1 }, b(11) - .04);
+    T.fromTo('#bg1 img', { scale: 1.15, xPercent: 3 }, { scale: 1.08, xPercent: -3, duration: 1.9, ease: 'none' }, b(11) - .04);
+    T.set('#f1', { autoAlpha: 1 }, b(11) - .06);
+    T.fromTo('#f1 .ch', { x: 520, skewX: -28, opacity: 0, filter: 'blur(14px)' },
+      { x: 0, skewX: 0, opacity: 1, filter: 'blur(0px)', duration: .6, stagger: .028, ease: 'expo.out' }, b(11));
+    T.fromTo('#f1 .streak', { x: 2000 }, { x: -1000, duration: .7, stagger: { each: .07, from: 'random' }, ease: 'power1.in' }, b(11) - .06);
+    T.fromTo('#f1 .cap span', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .45, ease: 'expo.inOut' }, b(12) - .1);
+    T.fromTo('#f1 .big', { scale: 1 }, { scale: 1.04, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out' }, b(12));   // pulse on the big hit
+    T.to('#f1 .big', { x: -620, skewX: 22, filter: 'blur(12px)', opacity: 0, duration: .26, ease: 'power3.in' }, b(14) - .28);
+    T.to('#f1 .cap', { opacity: 0, duration: .2 }, b(14) - .28);
+    T.set('#f1', { autoAlpha: 0 }, b(14) + .02);
+
+    // 02 WATER REPELLENT — scale-down focus pull + droplets
+    T.to(ctr, { yPercent: -100, duration: .35, ease: 'expo.inOut' }, b(14) - .15);
+    T.set('#bg2', { autoAlpha: 1 }, b(14) - .03); T.set('#bg1', { autoAlpha: 0 }, b(14));
+    T.fromTo('#bg2 img', { scale: 1.35 }, { scale: 1.12, duration: 1.75, ease: 'power2.out' }, b(14) - .03);
+    T.set('#f2', { autoAlpha: 1 }, b(14) - .03);
+    T.fromTo('#f2 .big', { scale: 1.75, opacity: 0, filter: 'blur(22px)', letterSpacing: '0.18em' },
+      { scale: 1, opacity: 1, filter: 'blur(0px)', letterSpacing: '-0.01em', duration: .8, ease: 'expo.out' }, b(14));
+    T.fromTo('#f2 .drop', { y: -260, opacity: 0, scale: i => +$$('#f2 .drop')[i].dataset.sc * .6 },
+      { y: 0, opacity: 1, scale: i => +$$('#f2 .drop')[i].dataset.sc, duration: .42, stagger: { each: .022, from: 'random' }, ease: 'power2.in' }, b(14) + .04);
+    T.fromTo('#f2 .cap span', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .45, ease: 'expo.inOut' }, b(15) - .1);
+    T.to('#f2 .drop', { y: '+=70', opacity: 0, duration: .6, stagger: { each: .02, from: 'random' }, ease: 'power1.in' }, b(16) - .25);
+    T.to('#f2 .big, #f2 .cap', { scale: .88, opacity: 0, duration: .24, ease: 'power3.in' }, b(17) - .26);
+    T.set('#f2', { autoAlpha: 0 }, b(17));
+
+    // 03 PACKABLE — center-out mask reveal + pouch with framing brackets
+    T.to(ctr, { yPercent: -200, duration: .35, ease: 'expo.inOut' }, b(17) - .15);
+    T.to('#bg2', { autoAlpha: 0, duration: .22, ease: 'power1.in' }, b(17) - .22);
+    T.set('#f3', { autoAlpha: 1 }, b(17) - .02);
+    T.fromTo('#f3 .big', { clipPath: 'inset(0 50% 0 50%)', scale: 1.1 }, { clipPath: 'inset(0 0% 0 0%)', scale: 1, duration: .7, ease: 'expo.inOut' }, b(17) - .12);
+    T.fromTo('#f3 .pouch', { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 1.1, ease: 'expo.out' }, b(17));
+    T.fromTo('#f3 .brk', { autoAlpha: 0 }, { autoAlpha: 1, duration: .3, stagger: .05 }, b(17) + .05);
+    T.fromTo('#f3 .box', { width: 860, height: 600 }, { width: 560, height: 400, duration: .85, ease: 'expo.inOut' }, b(17) + .1);
+    T.fromTo('#f3 .cap span', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .45, ease: 'expo.inOut' }, b(18) - .1);
+    T.to('#f3 .pouch img', { scale: 1.06, duration: 1.5, ease: 'none' }, b(17) + .1);
+    T.to('#s3', { scale: 1.06, autoAlpha: 0, duration: .22, ease: 'power2.in' }, b(20) - .24);
+
+    /* =========== SCENE 04 — COLOR COLLECTION (12.2 – 16.1s), one colour per beat =========== */
+    T.set('#s4', { autoAlpha: 1 }, b(20));
+    T.set('#s3', { autoAlpha: 0 }, b(20) + .03);
+    const panels = ['#c1', '#c2', '#c3', '#c4'];
+    panels.forEach((p, i) => {
+      const at = b(20 + i);
+      if (i > 0) T.set(panels[i - 1], { autoAlpha: 0 }, at);
+      T.set(p, { autoAlpha: 1 }, at);
+      T.fromTo(p + ' .img', { scale: 1.14, xPercent: i % 2 ? -1.5 : 1.5 }, { scale: 1.04, xPercent: 0, duration: .75, ease: 'expo.out' }, at);
+      T.fromTo(p + ' .cname .ch', { yPercent: 110 }, { yPercent: 0, duration: .5, ease: 'expo.out' }, at + 0.03);
+      T.fromTo(p + ' .cmeta, ' + p + ' .ccount', { autoAlpha: 0, x: -14 }, { autoAlpha: 1, x: 0, duration: .35 }, at + 0.1);
+    });
+    // four colours side by side — on the bar-7 downbeat (big hit)
+    T.set('#cgrid', { autoAlpha: 1 }, b(24) - .04);
+    T.fromTo('#cgrid .col', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .55, stagger: .06, ease: 'expo.out' }, b(24) - .04);
+    T.set('#c4', { autoAlpha: 0 }, b(24) + .5);
+    T.fromTo('#cgrid .col img', { scale: 1.2 }, { scale: 1.04, duration: 1.7, stagger: .06, ease: 'power2.out' }, b(24) - .04);
+    T.fromTo('#cgrid .head .line', { yPercent: 108 }, { yPercent: 0, duration: .7, stagger: BEAT / 2, ease: 'expo.out' }, b(24) + .25);
+    T.fromTo('#cgrid .lab', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .4, stagger: .06 }, b(25) - .1);
+
+    /* =========== SCENE 05 — FINAL BRAND MESSAGE (16.1 – 19.8s) =========== */
+    T.to('#cgrid .col', { filter: 'brightness(.15)', duration: .45, stagger: .04, ease: 'power2.in' }, b(26) + .05);
+    T.to('#cgrid .head', { autoAlpha: 0, y: -20, duration: .35, ease: 'power2.in' }, b(26) + .1);
+    T.set('#s5', { autoAlpha: 1 }, b(27) - .3);
+    T.fromTo('#s5', { opacity: 0 }, { opacity: 1, duration: .35, ease: 'power1.out' }, b(27) - .3);
+    T.set('#s4', { autoAlpha: 0 }, b(27) + .1);
+    T.fromTo('#s5 .bgimg', { opacity: 0, scale: 1.12 }, { opacity: .45, scale: 1.02, duration: 3.5, ease: 'power1.out' }, b(27) - .25);
+    T.fromTo('#s5 .lockup', { scale: 1.045 }, { scale: 1, duration: 3.4, ease: 'power2.out' }, b(27) - .25);
+    T.fromTo('#mark5 .draw', { strokeDashoffset: i => $$('#mark5 .draw')[i].dataset.len },
+      { strokeDashoffset: 0, duration: .8, stagger: .12, ease: 'expo.inOut' }, b(27) - .2);
+    T.fromTo('#logo5 .ch', { yPercent: 118 }, { yPercent: 0, duration: .85, stagger: .045, ease: 'expo.out' }, b(27));
+    T.fromTo('#logo5', { letterSpacing: '0.34em', paddingLeft: '0.34em' }, { letterSpacing: '0.16em', paddingLeft: '0.16em', duration: 1.8, ease: 'power3.out' }, b(27));
+    T.fromTo('#s5 .pname', { clipPath: 'inset(0 50% 0 50%)' }, { clipPath: 'inset(0 0% 0 0%)', duration: .65, ease: 'expo.inOut' }, b(28) - .1);
+    T.fromTo('#s5 .rule', { scaleX: 0 }, { scaleX: 1, duration: .55, ease: 'expo.inOut' }, b(28) + .2);
+    T.fromTo('#s5 .price .ch', { yPercent: 110 }, { yPercent: 0, duration: .8, ease: 'expo.out' }, b(29));
+    T.fromTo('#s5 .cta', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .65, ease: 'expo.inOut',
+      // 다 나타난 뒤에는 clip을 풀어 hover 그림자·떠오름이 잘리지 않게 함
+      onComplete: () => { $('#s5 .cta').style.clipPath = 'none'; } }, b(30) - .1);
+    T.fromTo('#s5 .cta .arr', { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'expo.out' }, b(30) + .35);
+    T.fromTo('#s5 .note, #s5 .tagline, #s5 .year', { opacity: 0 }, { opacity: 1, duration: .6, stagger: .08, ease: 'power1.out' }, b(30) + .3);
+    T.set({}, {}, DURATION);   // pin total length (= music length); last frame is held after this
+    return T;
+  }
+
+  /* ---- audio (music.mp3) is the master clock while it plays ---- */
+  const bgm = $('#bgm');
+  // 소리 기본값: 켜짐. (?mute 를 붙이면 음소거로 시작)
+  // userMuted = 사용자가 직접 소리를 끈 상태인지. 브라우저가 막아서 잠시 음소거된 것과 구분함
+  let userMuted = params.has('mute');
+  bgm.muted = userMuted;
+
+  // 소리 켜기/끄기 버튼 (embed 모드에서만 보임)
+  const soundBtn = $('#sound');
+  function setSound(on) {
+    bgm.muted = !on;
+    soundBtn.classList.toggle('on', on);
+    soundBtn.querySelector('.txt').textContent = on ? 'Sound On' : 'Sound Off';
+    soundBtn.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기');
+  }
+  setSound(!userMuted);
+
+  // 소리 켜기: 영상 위치에 맞춰 음악을 이어서 재생
+  function soundOn() {
+    setSound(true);
+    if (tl && !tl.paused() && !ended) {
+      try { bgm.currentTime = tl.time(); } catch (e) {}
+      bgm.play().catch(() => setSound(false));
+    }
+  }
+  soundBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (bgm.muted) { userMuted = false; soundOn(); }
+    else { userMuted = true; setSound(false); }
+  });
+
+  // 자동재생이 막혀 음소거로 시작한 경우: 영상 안을 처음 클릭/터치/키 입력하면 소리 켜기
+  function unmuteOnGesture(e) {
+    if (e && e.target && e.target.closest && e.target.closest('#sound')) return;   // 소리 버튼은 자체 click 처리
+    if (!userMuted && bgm.muted) soundOn();
+  }
+  addEventListener('pointerdown', unmuteOnGesture);
+  addEventListener('keydown', unmuteOnGesture);
+
+  // 부모 페이지(index.html)와 통신
+  addEventListener('message', (e) => {
+    if (e.data === 'promo:unmute') { unmuteOnGesture(); return; }   // 메인 페이지를 처음 클릭했을 때
+    if (!tl || ended) return;
+    // 화면 밖으로 스크롤되면 일시정지 / 다시 보이면 재생
+    if (e.data === 'promo:pause' && !tl.paused()) { tl.pause(); bgm.pause(); }
+    else if (e.data === 'promo:play' && tl.paused()) { bgm.currentTime = tl.time(); playBoth().catch(() => { tl.play(); }); }
+  });
+  // safety net: when the music ends, make sure the final frame is shown
+  bgm.addEventListener('ended', () => { if (tl && tl.progress() < 1) tl.progress(1); });
+
+  /* ---- playback control ---- */
+  const ui = $('#ui'), tc = $('#tc'), btnPlay = $('#btnPlay'), gate = $('#gate');
+  let ended = false;
+
+  function onEnd() {
+    ended = true; btnPlay.textContent = 'Play';
+    if (embed || params.has('loop')) {
+      // 버튼 테두리가 3초 동안 한 바퀴 그려지고, 다 그려지면 영상을 처음부터 다시 재생
+      // (그 전에 버튼을 클릭하면 링크대로 구매 페이지로 이동)
+      ringTween = gsap.fromTo('#s5 .cta .ring rect', { strokeDashoffset: 100 }, {
+        strokeDashoffset: 0, duration: 3, ease: 'none', delay: .4,
+        onComplete: () => { if (ended) start().catch(() => {}); }
+      });
+      return;
+    }
+    setTimeout(() => { if (ended) showUI(true); }, 900);
+  }
+  function playBoth() {
+    const p = bgm.play();
+    return (p && p.then) ? p.then(() => tl.play()) : (tl.play(), Promise.resolve());
+  }
+  let ringTween;
+  function start(at = 0) {
+    if (ringTween) { ringTween.kill(); ringTween = null; }
+    gsap.set('#s5 .cta .ring rect', { strokeDashoffset: 100 });
+    if (tl) { tl.progress(0).kill(); }
+    $$('svg .draw').forEach(p => { p.style.strokeDashoffset = p.dataset.len; });
+    ended = false;
+    tl = build();
+    window.__tl = tl;
+    btnPlay.textContent = 'Pause';
+    tl.seek(at);
+    bgm.pause();
+    try { bgm.currentTime = at; } catch (e) {}
+    if (params.has('pause')) return Promise.resolve();
+    // 메인 페이지 삽입(embed) 시: 소리 켜고 재생 시도 → 브라우저가 막으면 음소거로 재생
+    // (이후 첫 클릭/키 입력 때 unmuteOnGesture 가 소리를 켬)
+    if (embed) {
+      if (!userMuted) setSound(true);
+      return playBoth().catch(() => {
+        setSound(false);
+        return playBoth().catch(() => { tl.play(); });
+      });
+    }
+    return playBoth();
+  }
+  function togglePlay() {
+    if (!tl) return;
+    if (ended) { start(); return; }
+    if (tl.paused()) { bgm.currentTime = tl.time(); playBoth(); btnPlay.textContent = 'Pause'; }
+    else { tl.pause(); bgm.pause(); btnPlay.textContent = 'Play'; }
+  }
+  function toggleFs() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+  }
+  $('#btnReplay').onclick = () => { hideUI(); start(); };
+  btnPlay.onclick = togglePlay;
+  $('#btnFs').onclick = toggleFs;
+  addEventListener('keydown', e => {
+    if (gate.classList.contains('on')) return;
+    if (e.key === 'r' || e.key === 'R') { hideUI(); start(); }
+    else if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+  });
+
+  // UI appears on mouse move, hides itself (and the cursor) while the film plays
+  let hideT;
+  function hideUI() { clearTimeout(hideT); ui.classList.remove('show'); document.body.classList.add('idle'); }
+  function showUI(stay) {
+    ui.classList.add('show'); document.body.classList.remove('idle');
+    clearTimeout(hideT);
+    if (!stay) hideT = setTimeout(() => { if (!ended) hideUI(); }, 1800);
+  }
+  addEventListener('mousemove', () => { if (!gate.classList.contains('on')) showUI(ended); });
+  gsap.ticker.add(() => {
+    if (!tl) return;
+    tc.textContent = tl.time().toFixed(1) + 's';
+    // keep picture locked to the music
+    if (!tl.paused() && !bgm.paused && !bgm.ended) {
+      const d = bgm.currentTime - tl.time();
+      if (Math.abs(d) > 0.05) tl.time(bgm.currentTime);
+    }
+  });
+
+  /* ---- autoplay once fonts + images + audio are ready ---- */
+  const imgs = $$('#stage img');
+  const imgReady = Promise.all(imgs.map(im => im.complete ? Promise.resolve() : new Promise(r => { im.onload = im.onerror = r; })));
+  const fontReady = document.fonts ? document.fonts.ready : Promise.resolve();
+  const audioReady = new Promise(r => { if (bgm.readyState >= 3) r(); else { bgm.addEventListener('canplaythrough', r, { once: true }); bgm.addEventListener('error', r, { once: true }); } });
+  const timeout = new Promise(r => setTimeout(r, 5000));
+  Promise.race([Promise.all([imgReady, fontReady, audioReady]), timeout]).then(() => {
+    imgs.forEach(im => im.decode?.().catch(() => {}));
+    document.body.classList.add('idle');
+    const at = parseFloat(params.get('t')) || 0;
+    setTimeout(() => {
+      start(at).catch(() => {
+        // browser blocked autoplay with sound → wait for one click / key, then start from the top
+        tl.pause(); tl.seek(at);
+        gate.classList.add('on'); document.body.classList.remove('idle');
+        const go = (e) => {
+          if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
+          gate.classList.remove('on'); document.body.classList.add('idle');
+          removeEventListener('keydown', go, true);
+          start(at);
+        };
+        gate.addEventListener('click', go, { once: true });
+        addEventListener('keydown', go, { once: true, capture: true });
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

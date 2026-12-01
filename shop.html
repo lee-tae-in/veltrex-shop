@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHOP — VELTREX</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header class="header scrolled" id="header">
+    <div class="container">
+      <a href="index.html" class="logo">VELTREX<span class="lime">.</span></a>
+      <nav class="nav label">
+        <a href="index.html">HOME</a>
+        <a href="shop.html" class="active">SHOP</a>
+        <a href="detail.html">DETAIL</a>
+        <a href="index.html#campaign">CAMPAIGN</a>
+        <a href="guide.html">SUPPORT</a>
+      </nav>
+      <div class="header-right">
+      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><span class="bars"><span></span></span></button>
+      <button class="cart-btn" id="cartOpen" aria-label="장바구니 열기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount"></span>
+      </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shop-page">
+    <div class="container">
+      <p class="breadcrumb label"><a href="index.html">HOME</a> / <a href="shop.html">SHOP</a> / <span id="crumbColor">BLACK</span></p>
+
+      <!-- 상품 상세 -->
+      <section class="product">
+        <!-- 갤러리 -->
+        <div>
+          <div class="gallery-main">
+            <img id="mainImg" src="images/products-027.webp" alt="">
+            <span class="gallery-count label" id="imgCount">1 / 4 · FRONT</span>
+          </div>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+
+        <!-- 구매 옵션 -->
+        <div class="buy">
+          <p class="label lime" id="badgeText">CORE · BEST</p>
+          <h1 class="display">VELTREX PACKABLE WIND JACKET</h1>
+          <p class="sub">벨트렉스 패커블 윈드 재킷 · <span id="colorKo">블랙</span></p>
+          <p class="price">89,000원</p>
+
+          <p class="copy">정상에서 꺼내 입으면 끝.</p>
+          <p class="desc">가벼운 나일론 셸에 발수 가공 컨셉을 더하고, 바람을 고려한 패턴으로 설계한 윈드 재킷입니다. 입지 않을 때는 자체 수납 구조로 작게 접어 가방이나 주머니에 넣을 수 있습니다.</p>
+
+          <div class="opt">
+            <div class="opt-head label"><span>COLOR — <span id="colorEn">Black</span></span></div>
+            <div class="colors" id="colors"></div>
+          </div>
+
+          <div class="opt">
+            <div class="opt-head label"><span>SIZE</span><span class="steel" id="sizeInfo"></span></div>
+            <div class="sizes" id="sizes"></div>
+          </div>
+
+          <div class="qty-row">
+            <div class="qty">
+              <button id="qtyMinus" aria-label="수량 줄이기">−</button>
+              <span id="qtyNum">1</span>
+              <button id="qtyPlus" aria-label="수량 늘리기">+</button>
+            </div>
+            <span class="total" id="lineTotal">89,000원</span>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="addCart">ADD TO CART</button>
+          <a href="detail.html" class="btn btn-ghost btn-block" id="detailLink" style="margin-top:8px">VIEW DETAIL · 상세정보 보기</a>
+          <p class="msg" id="msg"></p>
+          <p class="note">과제용 데모 쇼핑몰입니다. 장바구니는 브라우저에만 저장되며 실제 결제·배송은 이루어지지 않습니다.</p>
+
+          <div class="accordion">
+            <details open>
+              <summary class="label">FEATURES · 기획 사양</summary>
+              <ul class="body">
+                <li>경량 나일론 소재</li><li>패커블 수납 구조</li><li>발수 가공 컨셉</li><li>방풍을 고려한 설계</li><li>조절식 후드 · 밑단 스트링</li><li>기능성 포켓</li>
+              </ul>
+            </details>
+            <details>
+              <summary class="label">FIT · 핏</summary>
+              <p class="body">여유로운 고프코어 실루엣. 안에 가벼운 미드레이어를 겹쳐 입는 것을 고려한 품입니다.</p>
+            </details>
+            <details>
+              <summary class="label">SHIPPING · 배송</summary>
+              <p class="body">70,000원 이상 무료배송, 미만 3,000원 (데모 정책)</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 다른 컬러 -->
+      <section class="section" style="margin-top:96px">
+        <div class="section-head">
+          <div>
+            <p class="label lime">OTHER COLORS</p>
+            <h2 class="display">SAME SILHOUETTE.<br>DIFFERENT MOOD.</h2>
+          </div>
+        </div>
+        <div class="grid-4 grid-3" id="productGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top footer-4">
+        <div>
+          <p class="label lime">VELTREX — TECHNICAL OUTDOOR SYSTEM</p>
+          <h2 class="display">NEW DROPS,<br>TRAIL NOTES.</h2>
+        </div>
+        <div>
+          <p class="label steel">EXPLORE</p>
+          <ul><li><a href="index.html">HOME</a></li><li><a href="shop.html">SHOP</a></li><li><a href="detail.html">DETAIL</a></li><li><a href="index.html#system">SYSTEM</a></li><li><a href="index.html#campaign">CAMPAIGN</a></li></ul>
+        </div>
+        <div>
+          <p class="label steel">SHOP</p>
+          <ul><li><a href="shop.html?color=black">Black</a></li><li><a href="shop.html?color=gunmetal">Gunmetal</a></li><li><a href="shop.html?color=olive">Olive</a></li><li><a href="shop.html?color=stone">Stone</a></li></ul>
+        </div>
+        <div>
+          <p class="label steel">SUPPORT</p>
+          <ul><li><a href="guide.html#order">주문·결제 안내</a></li><li><a href="guide.html#shipping">배송 안내</a></li><li><a href="guide.html#return">교환·환불</a></li><li><a href="guide.html#contact">문의하기</a></li><li><a href="terms.html">이용약관</a></li><li><a href="privacy.html">개인정보처리방침</a></li></ul>
+        </div>
+      </div>
+      <div class="display footer-logo">VELTREX</div>
+      <div class="footer-bottom label steel">
+        <span>© 2026 VELTREX — 과제용 데모 사이트</span>
+        <span>가상 브랜드 · 실제 결제 없음</span>
+      </div>
+      <p class="footer-credit">VELTREX는 수업 과제로 기획한 가상 브랜드입니다. 제품·캠페인 이미지와 영상은 AI 도구로 제작한 가상 이미지이며 실제 판매 상품이 아닙니다. 배경음악: “Cinematic Impact”.</p>
+    </div>
+  </footer>
+
+  <!-- 장바구니 -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="장바구니">
+    <div class="drawer-head">
+      <p class="label">CART <span class="lime" id="drawerCount">(0)</span></p>
+      <button id="cartClose" aria-label="장바구니 닫기">×</button>
+    </div>
+    <div class="drawer-body" id="cartList"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+  <div class="toast label" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELTREX — FROM CITY TO NATURE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo">VELTREX<span class="lime">.</span></a>
+      <nav class="nav label">
+        <a href="index.html" class="active">HOME</a>
+        <a href="shop.html">SHOP</a>
+        <a href="detail.html">DETAIL</a>
+        <a href="#campaign">CAMPAIGN</a>
+        <a href="guide.html">SUPPORT</a>
+      </nav>
+      <div class="header-right">
+      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><span class="bars"><span></span></span></button>
+      <button class="cart-btn" id="cartOpen" aria-label="장바구니 열기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount"></span>
+      </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 프로모션 영상 (promo.html 자동재생) -->
+    <section class="promo">
+      <iframe id="promoFrame" src="promo.html?embed" title="VELTREX 프로모션 영상" allow="autoplay; fullscreen"></iframe>
+    </section>
+
+    <!-- 영상 아래 소개 띠 (기존 히어로 대체) -->
+    <section class="intro">
+      <div class="container intro-inner">
+        <div>
+          <p class="label lime">TECHNICAL OUTDOOR SYSTEM — SS 2026 COLLECTION</p>
+          <h1 class="intro-title">등산복 같지 않은 등산복.</h1>
+          <p class="intro-desc">도시에서 시작해 자연으로 이어지는 움직임. 출근길에 입은 그대로 주말 능선까지 이어지는 테크니컬 아웃도어 시스템.</p>
+        </div>
+        <div class="hero-actions">
+          <a href="shop.html" class="btn btn-primary">SHOP THE SYSTEM →</a>
+          <a href="#campaign" class="btn btn-ghost">VIEW CAMPAIGN</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 흐르는 띠 -->
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>From City to Nature</span><span>Pack Light. Move Free.</span><span>출근길 그대로 주말 능선까지</span><span>어디서든 꺼내 입으면 끝</span>
+        <span>From City to Nature</span><span>Pack Light. Move Free.</span><span>출근길 그대로 주말 능선까지</span><span>어디서든 꺼내 입으면 끝</span>
+      </div>
+    </div>
+
+    <!-- 브랜드 선언 -->
+    <section class="section">
+      <div class="container manifesto reveal">
+        <div>
+          <p class="label lime">MANIFESTO</p>
+          <p class="label steel" style="margin-top:8px">브랜드 선언</p>
+        </div>
+        <p class="big">도시에서도 산에서도 어색하지 않은 등산복. 도시에서 시작해 자연으로 이어지는 움직임. VELTREX는 <em>자연에서의 실용성</em>과 <em>도시의 스타일</em>을 하나의 시스템으로 묶습니다.</p>
+      </div>
+    </section>
+
+    <!-- 코어 제품 -->
+    <section class="section">
+      <div class="container core">
+        <a href="shop.html?color=black" class="core-img reveal">
+          <img src="images/products-027.webp" alt="산 정상 바위 위에 펼쳐 놓은 블랙 패커블 윈드 재킷">
+          <span class="tag label">CORE 001 — BLACK</span>
+        </a>
+        <div class="reveal">
+          <p class="label lime">THE CORE PRODUCT</p>
+          <h2 class="display">PACKABLE<br>WIND JACKET</h2>
+          <p class="steel">벨트렉스 패커블 윈드 재킷</p>
+          <p class="price">89,000원</p>
+          <ul class="features">
+            <li><span class="label">01</span><span>조절식 후드</span></li>
+            <li><span class="label">02</span><span>패커블 수납 구조</span></li>
+            <li><span class="label">03</span><span>발수 가공 컨셉</span></li>
+            <li><span class="label">04</span><span>방풍을 고려한 설계</span></li>
+          </ul>
+          <a href="shop.html?color=black" class="btn btn-primary">VIEW PRODUCT →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3단계 시스템 -->
+    <section class="section" id="system">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="label lime">CAMPAIGN 02 — THE SYSTEM</p>
+            <h2 class="display">PACK LIGHT.<br>MOVE FREE.</h2>
+          </div>
+          <p class="fog" style="max-width:360px">짐이 가벼워야 걸음도 가볍습니다. 접고, 넣고, 꺼내 입는 세 단계의 시스템.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <img src="images/products-044.webp" alt="VELTREX 로고가 프린트된 건메탈 수납 파우치">
+            <div class="step-text">
+              <div class="step-num">01</div>
+              <p class="label lime">STEP 01 — PACK</p>
+              <h3>주먹만 하게 접혀서,</h3>
+              <p>자체 수납 구조로 작게 접어 가방 옆주머니에 쏙.</p>
+            </div>
+          </article>
+          <article class="step reveal">
+            <img src="images/journal-022.webp" alt="산 정상 바위에 놓인 올리브 윈드 재킷과 백팩">
+            <div class="step-text">
+              <div class="step-num">02</div>
+              <p class="label lime">STEP 02 — CARRY</p>
+              <h3>하산길엔 다시 주머니로.</h3>
+              <p>필요 없을 땐 접어 넣고, 걸음은 가볍게.</p>
+            </div>
+          </article>
+          <article class="step reveal">
+            <img src="images/campaign-034.webp" alt="운해를 바라보는 올리브 윈드 재킷 차림 인물">
+            <div class="step-text">
+              <div class="step-num">03</div>
+              <p class="label lime">STEP 03 — WEAR</p>
+              <h3>정상에서 꺼내 입으면 끝.</h3>
+              <p>바람 부는 능선 위에서 꺼내 입는 한 겹.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 캠페인 배너 -->
+    <section class="banner" id="campaign">
+      <img src="images/campaign-048.webp" alt="운해 위 바위 정상에서 블랙 윈드 재킷을 입은 인물의 뒷모습">
+      <div class="container reveal">
+        <p class="label lime">CAMPAIGN 01</p>
+        <h2 class="display">FROM<br>CITY TO<br>NATURE<span class="lime">.</span></h2>
+        <p>출근길에 입은 재킷을 퇴근 후 공원에서도, 주말 능선 위에서도 그대로. VELTREX는 도시와 자연 사이의 경계를 지우는 옷을 만듭니다.</p>
+        <a href="shop.html" class="btn btn-ghost">SHOP NOW →</a>
+      </div>
+    </section>
+
+    <!-- 상품 미리보기 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="label lime">SHOP — ONE JACKET</p>
+            <h2 class="display">FOUR COLORS.<br>ONE SYSTEM.</h2>
+          </div>
+          <a href="shop.html" class="label arrow-link">SHOP ALL COLORS (4) →</a>
+        </div>
+        <div class="grid-4" id="productGrid"><!-- script.js 에서 채움 --></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top footer-4">
+        <div>
+          <p class="label lime">VELTREX — TECHNICAL OUTDOOR SYSTEM</p>
+          <h2 class="display">NEW DROPS,<br>TRAIL NOTES.</h2>
+        </div>
+        <div>
+          <p class="label steel">EXPLORE</p>
+          <ul><li><a href="index.html">HOME</a></li><li><a href="shop.html">SHOP</a></li><li><a href="detail.html">DETAIL</a></li><li><a href="index.html#system">SYSTEM</a></li><li><a href="index.html#campaign">CAMPAIGN</a></li></ul>
+        </div>
+        <div>
+          <p class="label steel">SHOP</p>
+          <ul><li><a href="shop.html?color=black">Black</a></li><li><a href="shop.html?color=gunmetal">Gunmetal</a></li><li><a href="shop.html?color=olive">Olive</a></li><li><a href="shop.html?color=stone">Stone</a></li></ul>
+        </div>
+        <div>
+          <p class="label steel">SUPPORT</p>
+          <ul><li><a href="guide.html#order">주문·결제 안내</a></li><li><a href="guide.html#shipping">배송 안내</a></li><li><a href="guide.html#return">교환·환불</a></li><li><a href="guide.html#contact">문의하기</a></li><li><a href="terms.html">이용약관</a></li><li><a href="privacy.html">개인정보처리방침</a></li></ul>
+        </div>
+      </div>
+      <div class="display footer-logo">VELTREX</div>
+      <div class="footer-bottom label steel">
+        <span>© 2026 VELTREX — 과제용 데모 사이트</span>
+        <span>가상 브랜드 · 실제 결제 없음</span>
+      </div>
+      <p class="footer-credit">VELTREX는 수업 과제로 기획한 가상 브랜드입니다. 제품·캠페인 이미지와 영상은 AI 도구로 제작한 가상 이미지이며 실제 판매 상품이 아닙니다. 배경음악: “Cinematic Impact”.</p>
+    </div>
+  </footer>
+
+  <!-- 장바구니 -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="장바구니">
+    <div class="drawer-head">
+      <p class="label">CART <span class="lime" id="drawerCount">(0)</span></p>
+      <button id="cartClose" aria-label="장바구니 닫기">×</button>
+    </div>
+    <div class="drawer-body" id="cartList"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+  <div class="toast label" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

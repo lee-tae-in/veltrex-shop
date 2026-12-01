@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DETAIL — VELTREX Packable Wind Jacket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="detail-body">
+
+  <!-- 헤더 -->
+  <header class="header scrolled" id="header">
+    <div class="container">
+      <a href="index.html" class="logo">VELTREX<span class="lime">.</span></a>
+      <nav class="nav label">
+        <a href="index.html">HOME</a>
+        <a href="shop.html">SHOP</a>
+        <a href="detail.html" class="active">DETAIL</a>
+        <a href="index.html#campaign">CAMPAIGN</a>
+        <a href="guide.html">SUPPORT</a>
+      </nav>
+      <div class="header-right">
+      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><span class="bars"><span></span></span></button>
+      <button class="cart-btn" id="cartOpen" aria-label="장바구니 열기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount"></span>
+      </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shop-page">
+    <div class="container">
+      <p class="breadcrumb label"><a href="index.html">HOME</a> / <a href="shop.html">SHOP</a> / DETAIL</p>
+
+      <div class="detail-head">
+        <p class="label lime">PRODUCT DETAIL</p>
+        <h1 class="display">PACKABLE<br>WIND JACKET</h1>
+        <p class="steel">벨트렉스 패커블 윈드 재킷 · 89,000원</p>
+        <div class="detail-tabs label">
+          <a href="shop.html" id="backShop">← 구매 옵션으로</a>
+          <a href="#detailImages" class="on">상세정보</a>
+          <a href="#detailInfo">구매 안내</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 상세 이미지 -->
+    <section class="detail-images" id="detailImages">
+      <!-- 움직이는 이미지(6.5MB WebP)를 MP4(0.7MB)로 변환해 사용 -->
+      <video src="images/detail/detail-01.mp4" poster="images/detail/detail-01-poster.jpg" autoplay muted loop playsinline preload="auto"
+        aria-label="화산 지대 바위 위에 블랙 윈드 재킷을 입고 선 인물의 뒷모습과 VELTREX 제품 소개 — 30D 매트 립스탑 나일론, 컬러 4종, 89,000원, 세미 오버 핏"></video>
+      <img src="images/detail/detail-02.jpg" alt="VELTREX 패커블 윈드 재킷 상세 설명 — 실루엣, 테크니컬 후드, 원단, 발수, 패커블 시스템, 디테일, 스타일, 컬러, 사이즈표, 세탁 안내" loading="lazy">
+      <img src="images/detail/detail-03.webp" alt="운해 위 산 정상에 선 인물과 TO NATURE 문구 — Packable Wind Jacket 89,000원" loading="lazy">
+    </section>
+
+    <!-- 구매 안내 -->
+    <section class="container detail-info" id="detailInfo">
+      <div class="accordion">
+        <details open>
+          <summary class="label">SHIPPING · 배송 안내</summary>
+          <p class="body">70,000원 이상 무료배송, 미만 3,000원 (데모 정책)</p>
+        </details>
+        <details>
+          <summary class="label">EXCHANGE · 교환/반품</summary>
+          <p class="body">상품 수령 후 7일 이내 교환·반품 가능 (데모 정책, 실제 배송 없음)</p>
+        </details>
+        <details>
+          <summary class="label">CARE · 관리 방법</summary>
+          <ul class="body">
+            <li>세탁 전 케어 라벨을 먼저 확인해 주세요.</li>
+            <li>지퍼를 잠근 뒤 뒤집어서 단독 세탁을 권장합니다.</li>
+            <li>섬유유연제와 표백제 사용은 피해 주세요.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 고정 구매 바 -->
+  <div class="buy-bar">
+    <div class="container buy-bar-inner">
+      <div class="buy-bar-title">
+        <p class="label steel">VELTREX Packable Wind Jacket</p>
+        <p class="total" id="barTotal">89,000원</p>
+      </div>
+      <div class="buy-bar-opts">
+        <select id="barColor" aria-label="컬러 선택"></select>
+        <select id="barSize" aria-label="사이즈 선택"></select>
+        <div class="qty">
+          <button id="barMinus" aria-label="수량 줄이기">−</button>
+          <span id="barQty">1</span>
+          <button id="barPlus" aria-label="수량 늘리기">+</button>
+        </div>
+        <button class="btn btn-primary" id="barAdd">ADD TO CART</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top footer-4">
+        <div>
+          <p class="label lime">VELTREX — TECHNICAL OUTDOOR SYSTEM</p>
+          <h2 class="display">NEW DROPS,<br>TRAIL NOTES.</h2>
+        </div>
+        <div>
+          <p class="label steel">EXPLORE</p>
+          <ul><li><a href="index.html">HOME</a></li><li><a href="shop.html">SHOP</a></li><li><a href="detail.html">DETAIL</a></li><li><a href="index.html#system">SYSTEM</a></li><li><a href="index.html#campaign">CAMPAIGN</a></li></ul>
+        </div>
+        <div>
+          <p class="label steel">SHOP</p>
+          <ul><li><a href="shop.html?color=black">Black</a></li><li><a href="shop.html?color=gunmetal">Gunmetal</a></li><li><a href="shop.html?color=olive">Olive</a></li><li><a href="shop.html?color=stone">Stone</a></li></ul>
+        </div>
+        <div>
+          <p class="label steel">SUPPORT</p>
+          <ul><li><a href="guide.html#order">주문·결제 안내</a></li><li><a href="guide.html#shipping">배송 안내</a></li><li><a href="guide.html#return">교환·환불</a></li><li><a href="guide.html#contact">문의하기</a></li><li><a href="terms.html">이용약관</a></li><li><a href="privacy.html">개인정보처리방침</a></li></ul>
+        </div>
+      </div>
+      <div class="display footer-logo">VELTREX</div>
+      <div class="footer-bottom label steel">
+        <span>© 2026 VELTREX — 과제용 데모 사이트</span>
+        <span>가상 브랜드 · 실제 결제 없음</span>
+      </div>
+      <p class="footer-credit">VELTREX는 수업 과제로 기획한 가상 브랜드입니다. 제품·캠페인 이미지와 영상은 AI 도구로 제작한 가상 이미지이며 실제 판매 상품이 아닙니다. 배경음악: “Cinematic Impact”.</p>
+    </div>
+  </footer>
+
+  <!-- 장바구니 -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="장바구니">
+    <div class="drawer-head">
+      <p class="label">CART <span class="lime" id="drawerCount">(0)</span></p>
+      <button id="cartClose" aria-label="장바구니 닫기">×</button>
+    </div>
+    <div class="drawer-body" id="cartList"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+  <div class="toast label" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

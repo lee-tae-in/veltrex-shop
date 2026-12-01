@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUPPORT · 이용안내 — VELTREX</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header class="header scrolled" id="header">
+    <div class="container">
+      <a href="index.html" class="logo">VELTREX<span class="lime">.</span></a>
+      <nav class="nav label">
+        <a href="index.html">HOME</a>
+        <a href="shop.html">SHOP</a>
+        <a href="detail.html">DETAIL</a>
+        <a href="index.html#campaign">CAMPAIGN</a>
+        <a href="guide.html" class="active">SUPPORT</a>
+      </nav>
+      <div class="header-right">
+      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><span class="bars"><span></span></span></button>
+      <button class="cart-btn" id="cartOpen" aria-label="장바구니 열기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount"></span>
+      </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="info-page">
+    <div class="container">
+      <p class="breadcrumb label"><a href="index.html">HOME</a> / SUPPORT</p>
+      <div class="info-head">
+        <p class="label lime">SUPPORT — 이용안내</p>
+        <h1 class="display">HOW IT<br>WORKS.</h1>
+        <p>주문·결제부터 배송, 교환·환불, 문의 방법까지 한 페이지에 모았습니다.</p>
+      </div>
+
+      <div class="info-layout">
+        <nav class="info-side label" aria-label="이용안내 목차">
+          <a href="#order">01 주문·결제</a>
+          <a href="#shipping">02 배송</a>
+          <a href="#return">03 교환·환불</a>
+          <a href="#contact">04 문의하기</a>
+          <a href="#faq">05 자주 묻는 질문</a>
+        </nav>
+
+        <div>
+          <section class="info-block" id="order">
+            <p class="label lime">01 — ORDER &amp; PAYMENT</p>
+            <h2 class="display">주문·결제 안내</h2>
+            <h3>주문 방법</h3>
+            <ol>
+              <li><a href="shop.html" class="lime">SHOP</a>에서 컬러와 사이즈를 고릅니다.</li>
+              <li>수량을 정하고 <b>ADD TO CART</b>를 누릅니다.</li>
+              <li>오른쪽 위 장바구니 아이콘을 눌러 담은 상품을 확인하고 <b>CHECKOUT</b>을 누릅니다.</li>
+              <li>이용약관·개인정보처리방침에 동의한 뒤 <b>주문하기</b>를 누르면 주문번호가 표시됩니다.</li>
+            </ol>
+            <h3>결제 수단</h3>
+            <p>실제 운영 시 신용·체크카드, 계좌이체, 간편결제를 지원하는 것을 가정합니다. 이 사이트는 데모이므로 결제 정보 입력 없이 테스트 주문만 진행됩니다.</p>
+            <p class="demo-note"><b>과제용 데모 안내</b> — VELTREX는 수업 과제로 기획한 가상 브랜드입니다. 아래 정책은 예시 문구이며, 실제 결제·배송·환불은 이루어지지 않습니다.</p>
+          </section>
+
+          <section class="info-block" id="shipping">
+            <p class="label lime">02 — SHIPPING</p>
+            <h2 class="display">배송 안내</h2>
+            <table class="info-table">
+              <tr><th>배송비</th><td>70,000원 이상 무료 / 미만 3,000원</td></tr>
+              <tr><th>출고</th><td>결제 완료 후 1~2영업일 이내 출고 (주말·공휴일 제외)</td></tr>
+              <tr><th>배송 기간</th><td>출고 후 1~3일 (지역에 따라 달라질 수 있음)</td></tr>
+              <tr><th>추가 배송비</th><td>제주·도서산간 지역 3,000원 추가</td></tr>
+              <tr><th>배송 조회</th><td>출고 시 안내되는 송장번호로 조회</td></tr>
+            </table>
+            <p class="demo-note"><b>과제용 데모 안내</b> — VELTREX는 수업 과제로 기획한 가상 브랜드입니다. 아래 정책은 예시 문구이며, 실제 결제·배송·환불은 이루어지지 않습니다.</p>
+          </section>
+
+          <section class="info-block" id="return">
+            <p class="label lime">03 — EXCHANGE &amp; REFUND</p>
+            <h2 class="display">교환·환불 안내</h2>
+            <table class="info-table">
+              <tr><th>신청 기간</th><td>상품 수령 후 7일 이내</td></tr>
+              <tr><th>단순 변심</th><td>왕복 배송비 6,000원 고객 부담</td></tr>
+              <tr><th>불량·오배송</th><td>배송비 판매자 부담, 동일 상품 교환 또는 전액 환불</td></tr>
+              <tr><th>환불 처리</th><td>반품 상품 확인 후 3영업일 이내 결제 수단으로 취소</td></tr>
+            </table>
+            <h3>교환·반품이 어려운 경우</h3>
+            <ul>
+              <li>착용 흔적, 세탁, 오염이 있는 경우</li>
+              <li>택(TAG) 제거 또는 패커블 파우치를 분실한 경우</li>
+              <li>수령 후 7일이 지난 경우</li>
+            </ul>
+            <p class="demo-note"><b>과제용 데모 안내</b> — VELTREX는 수업 과제로 기획한 가상 브랜드입니다. 아래 정책은 예시 문구이며, 실제 결제·배송·환불은 이루어지지 않습니다.</p>
+          </section>
+
+          <section class="info-block" id="contact">
+            <p class="label lime">04 — CONTACT</p>
+            <h2 class="display">문의하기</h2>
+            <div class="contact-cards">
+              <div class="contact-card"><p class="label">EMAIL</p><strong>hello@veltrex.example</strong><p>예시 주소입니다. 실제로 발송되지 않습니다.</p></div>
+              <div class="contact-card"><p class="label">INSTAGRAM DM</p><strong>@veltrex</strong><p>예시 계정입니다. 운영 시 DM으로 상담하는 방식을 가정합니다.</p></div>
+              <div class="contact-card"><p class="label">HOURS</p><strong>평일 10:00–17:00</strong><p>점심 12:00–13:00 · 주말·공휴일 휴무 (예시)</p></div>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+              <label><span class="label steel">문의 유형</span>
+                <select id="contactType">
+                  <option>사이즈·상품 문의</option><option>주문·결제 문의</option><option>배송 문의</option><option>교환·환불 문의</option><option>기타</option>
+                </select>
+              </label>
+              <label><span class="label steel">문의 내용</span>
+                <textarea id="contactMsg" placeholder="궁금한 점을 적어 주세요. (이름·연락처 등 개인정보는 적지 마세요)" required></textarea>
+              </label>
+              <button class="btn btn-primary" type="submit">문의 남기기 →</button>
+              <p class="note">데모 양식입니다. 작성한 내용은 어디에도 전송·저장되지 않습니다.</p>
+            </form>
+          </section>
+
+          <section class="info-block" id="faq">
+            <p class="label lime">05 — FAQ</p>
+            <h2 class="display">자주 묻는 질문</h2>
+            <div class="accordion">
+              <details open><summary class="label">사이즈는 어떻게 고르나요?</summary><p class="body">여유 있는 세미 오버 핏입니다. 평소 사이즈를 권장하며, 상세 사이즈표는 <a href="detail.html" class="lime">DETAIL</a> 페이지에서 확인할 수 있습니다.</p></details>
+              <details><summary class="label">품절된 사이즈는 재입고되나요?</summary><p class="body">올리브 XL은 현재 품절이며, 재입고 시 SHOP 페이지에 표시됩니다. (데모)</p></details>
+              <details><summary class="label">파우치는 따로 판매하나요?</summary><p class="body">패커블 파우치는 재킷에 기본 포함됩니다.</p></details>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top footer-4">
+        <div>
+          <p class="label lime">VELTREX — TECHNICAL OUTDOOR SYSTEM</p>
+          <h2 class="display">NEW DROPS,<br>TRAIL NOTES.</h2>
+        </div>
+        <div>
+          <p class="label steel">EXPLORE</p>
+          <ul><li><a href="index.html">HOME</a></li><li><a href="shop.html">SHOP</a></li><li><a href="detail.html">DETAIL</a></li><li><a href="index.html#system">SYSTEM</a></li><li><a href="index.html#campaign">CAMPAIGN</a></li></ul>
+        </div>
+        <div>
+          <p class="label steel">SHOP</p>
+          <ul><li><a href="shop.html?color=black">Black</a></li><li><a href="shop.html?color=gunmetal">Gunmetal</a></li><li><a href="shop.html?color=olive">Olive</a></li><li><a href="shop.html?color=stone">Stone</a></li></ul>
+        </div>
+        <div>
+          <p class="label steel">SUPPORT</p>
+          <ul><li><a href="guide.html#order">주문·결제 안내</a></li><li><a href="guide.html#shipping">배송 안내</a></li><li><a href="guide.html#return">교환·환불</a></li><li><a href="guide.html#contact">문의하기</a></li><li><a href="terms.html">이용약관</a></li><li><a href="privacy.html">개인정보처리방침</a></li></ul>
+        </div>
+      </div>
+      <div class="display footer-logo">VELTREX</div>
+      <div class="footer-bottom label steel">
+        <span>© 2026 VELTREX — 과제용 데모 사이트</span>
+        <span>가상 브랜드 · 실제 결제 없음</span>
+      </div>
+      <p class="footer-credit">VELTREX는 수업 과제로 기획한 가상 브랜드입니다. 제품·캠페인 이미지와 영상은 AI 도구로 제작한 가상 이미지이며 실제 판매 상품이 아닙니다. 배경음악: “Cinematic Impact”.</p>
+    </div>
+  </footer>
+
+  <!-- 장바구니 -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="장바구니">
+    <div class="drawer-head">
+      <p class="label">CART <span class="lime" id="drawerCount">(0)</span></p>
+      <button id="cartClose" aria-label="장바구니 닫기">×</button>
+    </div>
+    <div class="drawer-body" id="cartList"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+  <div class="toast label" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
